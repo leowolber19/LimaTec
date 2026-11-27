@@ -37,8 +37,6 @@
 
             <!-- CARROSSEL DE OBRAS (avança sozinho; pausa com o mouse em cima) -->
             <div class="coluna-imagem" @mouseenter="pausar()" @mouseleave="retomar()">
-                <div class="moldura-amarela"></div>
-
                 <div class="carrossel">
                     <img v-for="(slide, i) in slides" :key="`${i}-${slide.imagem}`"
                         :src="urlDaImagem(slide.imagem)"
@@ -155,17 +153,17 @@ export default defineComponent({
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 64px;
-    padding-top: 64px;
-    padding-bottom: 96px;
+    gap: 56px;
+    padding-top: 36px;
+    padding-bottom: 64px;
 }
 
 .coluna-texto {
-    flex: 1 1 480px;
+    flex: 1 1 460px;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 20px;
     align-items: flex-start;
 }
 
@@ -173,7 +171,7 @@ export default defineComponent({
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 16px;
+    padding: 7px 15px;
     border: 1px solid var(--cor-linha);
     border-radius: 999px;
     font-size: 14px;
@@ -193,8 +191,8 @@ export default defineComponent({
 
 .titulo-hero {
     margin: 0;
-    font-size: clamp(44px, 5.4vw, 78px);
-    line-height: 1.04;
+    font-size: clamp(40px, 4.7vw, 68px);
+    line-height: 1.05;
     letter-spacing: -0.025em;
 }
 
@@ -210,24 +208,24 @@ export default defineComponent({
 
 .subtitulo-hero {
     margin: 0;
-    font-size: 20px;
+    font-size: 18px;
     line-height: 1.55;
     color: var(--cor-texto-suave);
-    max-width: 520px;
+    max-width: 500px;
 }
 
 .botoes-hero {
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
-    padding-top: 8px;
+    padding-top: 4px;
 }
 
 .botao-area-cliente {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    padding: 10px 18px 10px 10px;
+    padding: 8px 18px 8px 8px;
     border: 1px solid var(--cor-linha);
     border-radius: 999px;
     background: var(--cor-superficie);
@@ -243,8 +241,8 @@ export default defineComponent({
 
 .icone-area-cliente {
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     background: #FFF212;
     color: #141213;
@@ -262,12 +260,12 @@ export default defineComponent({
 
 .titulo-area-cliente {
     font-weight: 600;
-    font-size: 15px;
+    font-size: 14px;
     color: var(--cor-texto);
 }
 
 .detalhe-area-cliente {
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--cor-texto-apagado);
 }
 
@@ -286,27 +284,29 @@ export default defineComponent({
     flex: 1 1 440px;
     min-width: 0;
     position: relative;
-    min-height: 520px;
-}
-
-.moldura-amarela {
-    position: absolute;
-    top: -18px;
-    right: -18px;
-    width: 62%;
-    height: 62%;
-    border: 2px solid #FFF212;
-    border-radius: 28px;
+    min-height: 460px;
 }
 
 .carrossel {
     position: relative;
     width: 100%;
-    height: 520px;
-    border-radius: 28px;
+    height: 460px;
+    border-radius: 24px;
     overflow: hidden;
-    /* fundo sólido: evita a moldura amarela "vazar" durante o crossfade das fotos */
+    border: 1px solid var(--cor-linha);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+    /* fundo sólido: evita vazamento durante o crossfade das fotos */
     background: var(--cor-fundo-2);
+}
+
+.carrossel::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 42%;
+    background: linear-gradient(to top, rgba(20, 18, 19, .78) 0%, rgba(20, 18, 19, .28) 55%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
 }
 
 .imagem-hero {
@@ -327,22 +327,27 @@ export default defineComponent({
 
 .cartao-flutuante {
     position: absolute;
-    left: -28px;
-    bottom: 56px;
+    left: 18px;
+    bottom: 18px;
+    z-index: 2;
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 16px 20px;
-    background: #F4F3EF;
-    color: #141213;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(20, 18, 19, .76);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(244, 243, 239, .14);
+    color: #F4F3EF;
     border-radius: 16px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
 }
 
 .icone-cartao {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
     background: #FFF212;
     display: flex;
     align-items: center;
@@ -357,12 +362,13 @@ export default defineComponent({
 
 .titulo-cartao {
     font-weight: 600;
-    font-size: 16px;
+    font-size: 15px;
+    color: #F4F3EF;
 }
 
 .subtitulo-cartao {
-    font-size: 14px;
-    color: #55524F;
+    font-size: 13px;
+    color: #C9C6C1;
 }
 
 /* troca suave do cartão junto com o slide */
@@ -380,7 +386,8 @@ export default defineComponent({
 .pontos-carrossel {
     position: absolute;
     right: 20px;
-    bottom: 18px;
+    bottom: 26px;
+    z-index: 2;
     display: flex;
     gap: 8px;
 }
@@ -430,27 +437,29 @@ export default defineComponent({
         border-radius: 22px;
     }
 
-    .moldura-amarela {
-        display: none;
-    }
-
     .cartao-flutuante {
         left: 12px;
         bottom: 12px;
-        padding: 12px 14px;
+        padding: 10px 12px;
+    }
+
+    .icone-cartao {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
     }
 
     .titulo-cartao {
-        font-size: 14px;
+        font-size: 13.5px;
     }
 
     .subtitulo-cartao {
-        font-size: 12px;
+        font-size: 11.5px;
     }
 
     .pontos-carrossel {
         right: 14px;
-        bottom: 14px;
+        bottom: 18px;
     }
 
     .botoes-hero {

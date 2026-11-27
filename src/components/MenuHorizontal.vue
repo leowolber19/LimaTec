@@ -144,7 +144,7 @@ export default defineComponent({
         }
       }
       // chegou ao fim da página: marca a última seção
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
+      if (window.scrollY > 40 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
         atual = SECOES[SECOES.length - 1];
       }
       this.secaoAtiva = atual;
