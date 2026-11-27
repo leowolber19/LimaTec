@@ -10,7 +10,7 @@
           </div>
         </div>
 
-        <nav class="links-footer">
+        <nav class="links-footer" aria-label="Links do rodapé">
           <a href="#empresa" @click.prevent="rolarPara('empresa')"> Sobre nós </a>
           <a href="#servicos" @click.prevent="rolarPara('servicos')"> Serviços </a>
           <a href="#orcamento" @click.prevent="rolarPara('orcamento')"> Orçamento </a>
@@ -19,13 +19,13 @@
         </nav>
 
         <div class="footer-midias">
-          <a :href="LinkFacebook" target="_blank" rel="noopener" aria-label="Facebook da LimaTec">
+          <a :href="LinkFacebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook da LimaTec">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg>
           </a>
-          <a :href="LinkInstagram" target="_blank" rel="noopener" aria-label="Instagram da LimaTec">
+          <a :href="LinkInstagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram da LimaTec">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg>
           </a>
-          <a :href="LinkLinkedin" target="_blank" rel="noopener" aria-label="LinkedIn da LimaTec">
+          <a :href="LinkLinkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da LimaTec">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v7M7 7v.01M11 17v-4a2.5 2.5 0 0 1 5 0v4M11 10v7"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/></svg>
           </a>
         </div>
@@ -172,6 +172,34 @@ props: {
 .footer-midias a:hover {
   background: #FFF212;
   color: #141213;
+}
+
+.rodape-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  font-size: 13px;
+  color: #C9C6C1;
+  border-top: 1px solid #2E2B2C;
+  padding-top: 18px;
+}
+
+.links-legais {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.links-legais a {
+  color: #FFF212;
+  font-weight: 500;
+}
+
+.links-legais a:hover {
+  text-decoration: underline;
 }
 
 .rodape-final {

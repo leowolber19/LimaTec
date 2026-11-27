@@ -64,11 +64,11 @@ export const conteudoSite = reactive({
     contato: {
         telefone: '(67) 99987-1739',
         whatsapp: '5567999871739',
-        logradouro: 'R. Vinte de Setembro - Rincão Bonito',
+        logradouro: 'Rua 20 de Setembro, 789 - Rincão Bonito',
         cidade: 'Bonito - MS',
         cep: '79290-000',
         pais: 'Brasil',
-        dias: 'Segunda à Domingo',
+        dias: 'Segunda a Domingo',
         horas: 'Atendimento 24 horas'
     },
     rodape: {

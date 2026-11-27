@@ -7,7 +7,9 @@
     @alternar-tema="alternarTema" />
 
   <!-- CONTEUDO DO SITE (HomeIndex.Vue) -->
-  <router-view> </router-view>
+  <main>
+    <router-view></router-view>
+  </main>
 
   <!-- FOOTER DO SITE -->
   <FooterPagina
@@ -177,6 +179,27 @@ a {
 
 button {
   font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-destaque-texto);
+  outline-offset: 3px;
+}
+
+.pular-conteudo {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #FFF212;
+  color: #141213;
+  font-weight: 700;
+}
+
+.pular-conteudo:focus {
+  left: 16px;
 }
 
 /* ===== UTILITÁRIOS COMPARTILHADOS ===== */
