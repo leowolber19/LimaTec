@@ -30,9 +30,14 @@
           <svg class="quando-claro" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
         </button>
 
-        <button class="botao-pilula botao-contato" @click="abrirWhatsApp()" :title="TextoWhatsApp">
-          Entrar em contato
-        </button>
+        <a class="botao-pilula botao-contato" :href="urlAreaCliente" target="_blank" rel="noopener noreferrer"
+          title="Acessar área restrita para clientes" @click="registrarAcesso('Menu')">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2"/>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          </svg>
+          Área do cliente
+        </a>
 
         <button class="botao-hamburguer" @click="menuAberto = !menuAberto"
           :aria-expanded="menuAberto" aria-label="Abrir menu">
@@ -48,6 +53,13 @@
       <a href="#servicos" @click.prevent="irPara('servicos')"> Serviços </a>
       <a href="#orcamento" @click.prevent="irPara('orcamento')"> Orçamento </a>
       <a href="#contato" @click.prevent="irPara('contato')"> Contato </a>
+      <a :href="urlAreaCliente" target="_blank" rel="noopener noreferrer" @click="aoClicarAreaClienteMobile()" class="item-area-cliente">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2"/>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+        </svg>
+        Área do cliente
+      </a>
       <a :href="telefoneHref" @click="menuAberto = false" class="telefone-celular"> Ligar: {{ telefone }} </a>
     </nav>
   </header>
@@ -56,7 +68,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import LogoLimaTec from './LogoLimaTec.vue';
-import { abreWhatsApp } from '@/uteis/contato';
+import { URL_AREA_CLIENTE, registrarCliqueAreaCliente } from '@/uteis/contato';
 import { rolarPara } from '@/uteis/navegacao';
 import { conteudoSite, telefoneLink } from '@/uteis/conteudo';
 
@@ -89,7 +101,8 @@ export default defineComponent({
   },
   computed: {
     telefone(): string { return conteudoSite.contato.telefone; },
-    telefoneHref(): string { return telefoneLink(); }
+    telefoneHref(): string { return telefoneLink(); },
+    urlAreaCliente(): string { return URL_AREA_CLIENTE; }
   },
   mounted() {
     window.addEventListener('scroll', this.aoRolar, { passive: true });
@@ -99,8 +112,12 @@ export default defineComponent({
     window.removeEventListener('scroll', this.aoRolar);
   },
   methods: {
-    abrirWhatsApp() {
-      abreWhatsApp(this.TextoWhatsApp, 'Menu');
+    registrarAcesso(origem: string) {
+      registrarCliqueAreaCliente(origem);
+    },
+    aoClicarAreaClienteMobile() {
+      this.menuAberto = false;
+      registrarCliqueAreaCliente('Menu mobile');
     },
     irPara(id: string) {
       this.menuAberto = false;
@@ -347,6 +364,14 @@ export default defineComponent({
 
   .menu-celular a:last-child {
     border-bottom: none;
+  }
+
+  .item-area-cliente {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cor-destaque-texto) !important;
+    font-weight: 600;
   }
 
   .telefone-celular {

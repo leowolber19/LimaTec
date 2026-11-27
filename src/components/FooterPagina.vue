@@ -15,6 +15,7 @@
           <a href="#servicos" @click.prevent="rolarPara('servicos')"> Serviços </a>
           <a href="#orcamento" @click.prevent="rolarPara('orcamento')"> Orçamento </a>
           <a href="#contato" @click.prevent="rolarPara('contato')"> Contato </a>
+          <a :href="urlAreaCliente" target="_blank" rel="noopener noreferrer" @click="registrarAcessoCliente()"> Área do cliente </a>
         </nav>
 
         <div class="footer-midias">
@@ -42,14 +43,23 @@
 import { defineComponent } from 'vue';
 import LogoLimaTec from './LogoLimaTec.vue';
 import { rolarPara } from '@/uteis/navegacao';
+import { URL_AREA_CLIENTE, registrarCliqueAreaCliente } from '@/uteis/contato';
 
 export default defineComponent({
 name: 'FooterPagina',
 components: {
     LogoLimaTec
 },
+computed: {
+    urlAreaCliente(): string {
+        return URL_AREA_CLIENTE;
+    }
+},
 methods: {
-    rolarPara
+    rolarPara,
+    registrarAcessoCliente() {
+        registrarCliqueAreaCliente('Rodapé');
+    }
 },
 props: {
     Titulo: {

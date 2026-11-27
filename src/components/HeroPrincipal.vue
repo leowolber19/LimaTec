@@ -17,6 +17,22 @@
                     </button>
                     <a class="botao-contorno" href="#servicos" @click.prevent="rolarPara('servicos')"> Ver serviços </a>
                 </div>
+                <a class="botao-area-cliente" :href="urlAreaCliente" target="_blank" rel="noopener noreferrer"
+                    title="Acessar área restrita para clientes" @click="registrarAcessoCliente()">
+                    <span class="icone-area-cliente">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="4" y="11" width="16" height="10" rx="2"/>
+                            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                        </svg>
+                    </span>
+                    <span class="texto-area-cliente">
+                        <span class="titulo-area-cliente">Área do cliente</span>
+                        <span class="detalhe-area-cliente">Consulte OS, propostas e faturas</span>
+                    </span>
+                    <svg class="seta-area-cliente" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M9 7h8v8"/>
+                    </svg>
+                </a>
             </div>
 
             <!-- CARROSSEL DE OBRAS (avança sozinho; pausa com o mouse em cima) -->
@@ -57,7 +73,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { abreWhatsApp } from '@/uteis/contato';
+import { abreWhatsApp, URL_AREA_CLIENTE, registrarCliqueAreaCliente } from '@/uteis/contato';
 import { rolarPara } from '@/uteis/navegacao';
 import { conteudoSite, urlDaImagem, Slide } from '@/uteis/conteudo';
 
@@ -79,6 +95,9 @@ export default defineComponent({
         };
     },
     computed: {
+        urlAreaCliente(): string {
+            return URL_AREA_CLIENTE;
+        },
         slides(): Slide[] {
             return this.conteudo.hero.slides;
         },
@@ -95,6 +114,9 @@ export default defineComponent({
     methods: {
         abrirWhatsApp() {
             abreWhatsApp(this.TextoWhatsApp, 'Orçamento (topo)');
+        },
+        registrarAcessoCliente() {
+            registrarCliqueAreaCliente('Hero');
         },
         rolarPara,
         urlDaImagem,
@@ -199,6 +221,65 @@ export default defineComponent({
     flex-wrap: wrap;
     gap: 14px;
     padding-top: 8px;
+}
+
+.botao-area-cliente {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px 10px 10px;
+    border: 1px solid var(--cor-linha);
+    border-radius: 999px;
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease, background-color .3s ease;
+}
+
+.botao-area-cliente:hover {
+    border-color: var(--cor-destaque-texto);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .18);
+}
+
+.icone-area-cliente {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #FFF212;
+    color: #141213;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.texto-area-cliente {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    min-width: 0;
+}
+
+.titulo-area-cliente {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--cor-texto);
+}
+
+.detalhe-area-cliente {
+    font-size: 13px;
+    color: var(--cor-texto-apagado);
+}
+
+.seta-area-cliente {
+    flex-shrink: 0;
+    margin-left: 4px;
+    color: var(--cor-destaque-texto);
+    transition: transform .2s ease;
+}
+
+.botao-area-cliente:hover .seta-area-cliente {
+    transform: translate(2px, -2px);
 }
 
 .coluna-imagem {
@@ -379,6 +460,17 @@ export default defineComponent({
     .botoes-hero .botao-pilula,
     .botoes-hero .botao-contorno {
         width: 100%;
+    }
+
+    .botao-area-cliente {
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 18px;
+        padding: 12px 16px;
+    }
+
+    .seta-area-cliente {
+        margin-left: auto;
     }
 }
 
