@@ -1,5 +1,5 @@
 <template>
-    <div class="main-numeros">
+    <section class="main-numeros" aria-label="Números da LimaTec">
         <!-- números vêm do painel -->
         <div class="container-site grade-numeros">
             <div class="item-numero" v-for="numero in numeros" :key="numero.legenda">
@@ -7,7 +7,7 @@
                 <span class="legenda-numero"> {{ numero.legenda }} </span>
             </div>
         </div>
-    </div>
+    </section>
 </template>
 
 <script lang="ts">

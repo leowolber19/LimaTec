@@ -7,7 +7,7 @@
         <span class="texto-logo"> LimaTec </span>
       </a>
 
-      <nav class="menu-list">
+      <nav class="menu-list" aria-label="Navegação principal">
         <a class="item-menu" :class="{ 'item-ativo': secaoAtiva === 'empresa' }"
           href="#empresa" @click.prevent="irPara('empresa')"> Sobre nós </a>
         <a class="item-menu" :class="{ 'item-ativo': secaoAtiva === 'servicos' }"
@@ -48,7 +48,7 @@
     </div>
 
     <!-- MENU CELULAR -->
-    <nav v-if="menuAberto" class="menu-celular">
+    <nav v-if="menuAberto" class="menu-celular" aria-label="Navegação mobile">
       <a href="#empresa" @click.prevent="irPara('empresa')"> Sobre nós </a>
       <a href="#servicos" @click.prevent="irPara('servicos')"> Serviços </a>
       <a href="#orcamento" @click.prevent="irPara('orcamento')"> Orçamento </a>

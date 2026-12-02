@@ -8,12 +8,12 @@
   <FaixaNumeros />
 
   <!-- CONTEÚDO DO SITE -->
-  <section class="module content">
+  <div class="module content">
     <div class="container-site">
 
       <!-- CLIENTES -->
-      <div class="secao-clientes">
-        <span class="rotulo-secao"> Quem confia na LimaTec </span>
+      <section class="secao-clientes" aria-labelledby="titulo-clientes">
+        <h2 id="titulo-clientes" class="rotulo-secao titulo-clientes"> Quem confia na LimaTec </h2>
         <!-- logos vêm do painel -->
         <div class="container-images">
             <CaixaCliente v-for="cliente in conteudo.clientes" :key="cliente.imagem + cliente.nome"
@@ -21,7 +21,7 @@
               :Nome="cliente.nome"
               :height="`${cliente.altura ?? 80}px`" />
         </div>
-      </div>
+      </section>
 
       <!-- EMPRESA (textos vêm do painel) -->
       <SobreEmpresa
@@ -31,7 +31,7 @@
         :TextoSegundoPagrafo="conteudo.sobre.paragrafo2"
         />
     </div>
-  </section>
+  </div>
 
   <!-- SERVIÇOS -->
   <section id="servicos" class="secao-servicos fundo-grade">
@@ -66,7 +66,7 @@
     TextoWhatsApp="Olá, Gostaria de fazer um orçamento" />
 
   <!-- CONTATOS -->
-  <section class="module content">
+  <div class="module content">
     <div class="container-site">
       <ContatoIndex
         TelefonePrimario=""
@@ -79,7 +79,7 @@
         :DiasAtendimento="conteudo.contato.dias"
         :HorasAtendimento="conteudo.contato.horas" />
     </div>
-  </section>
+  </div>
 
   <!-- AVALIAÇÕES DO GOOGLE (fecham a página) -->
   <AvaliacoesGoogle />
@@ -140,6 +140,11 @@ export default defineComponent({
   flex-direction: column;
   gap: 18px;
   padding: 72px 0 16px;
+}
+
+.titulo-clientes {
+  margin: 0;
+  font-stretch: normal;
 }
 
 .container-images {

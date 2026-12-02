@@ -40,7 +40,7 @@
                 <div class="carrossel">
                     <img v-for="(slide, i) in slides" :key="`${i}-${slide.imagem}`"
                         :src="urlDaImagem(slide.imagem)"
-                        :alt="slide.titulo"
+                        :alt="`${slide.titulo} — ${slide.subtitulo} | LimaTec Bonito/MS`"
                         class="imagem-hero"
                         :class="{ 'slide-ativo': i === indice }">
                 </div>

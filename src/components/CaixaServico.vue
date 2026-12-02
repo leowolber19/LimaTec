@@ -1,8 +1,8 @@
 <template>
-    <a class="container-servico" :href="linkWhatsApp(TextoWhatsApp)" target="_blank" rel="noopener"
+    <a class="container-servico" :href="linkWhatsApp(TextoWhatsApp)" target="_blank" rel="noopener noreferrer"
         @click="registrarClique('Serviços')">
         <div class="moldura-imagem">
-            <img :src="require(`../assets/${Imagem}`)" :alt="`Ilustração: ${Titulo}`" class="imagem-servico" loading="lazy">
+            <img :src="require(`../assets/${Imagem}`)" alt="" aria-hidden="true" class="imagem-servico" loading="lazy">
         </div>
         <div class="conteudo-servico">
             <span class="numero-servico"> {{ Numero }} </span>

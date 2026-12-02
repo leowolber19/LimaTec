@@ -10,7 +10,7 @@ export function linkWhatsApp(texto: string): string {
 
 export function abreWhatsApp(texto: string, rotulo = "WhatsApp"): void {
     registrarClique(rotulo);
-    window.open(linkWhatsApp(texto));
+    window.open(linkWhatsApp(texto), "_blank", "noopener,noreferrer");
 }
 
 export function registrarCliqueAreaCliente(origem = "Site"): void {
