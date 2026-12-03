@@ -47,13 +47,14 @@ Vue 3 + TypeScript (Options API) via Vue CLI. Produção: Cloudflare Workers (st
   dinâmico embarca TUDO da pasta assets no build — não deixar arquivo órfão lá.
 - Novas dependências npm: evitar; o site é leve de propósito (~50KB JS gzip).
 
-## Regras de trabalho (padrões do Leonardo)
+## Regras de trabalho (padrões do Leonardo + Multi-PC)
 
-1. **NUNCA commitar/push sem autorização explícita** — implementar, buildar e rodar é ok; commit é decisão dele.
-2. **Mudança visual**: mostrar/descrever o resultado e aguardar validação; print do usuário é a fonte da verdade.
-3. **Conteúdo do cliente**: textos/fotos placeholder são marcados com comentário — não publicar como definitivo;
+1. **NUNCA commitar/push sem autorização explícita** — implementar, buildar e rodar é ok; commit é decisão dele. *(Quando autorizado a commitar, fazer `git push origin main` para sincronizar o outro PC.)*
+2. **Sincronização Multi-PC:** antes de iniciar alterações (com working tree limpo), rodar `git pull --ff-only origin main` para puxar o estado mais recente do GitHub.
+3. **Mudança visual**: mostrar/descrever o resultado e aguardar validação; print do usuário é a fonte da verdade.
+4. **Conteúdo do cliente**: textos/fotos placeholder são marcados com comentário — não publicar como definitivo;
    avaliações do Google são reais (não inventar novas).
-4. Deploy em produção só quando o usuário pedir (`/deploy`).
+5. Deploy em produção só quando o usuário pedir (`/deploy`).
 
 ## Futuro app administrativo (ADR-0008)
 
