@@ -8,7 +8,7 @@ Vue 3 + TypeScript (Options API) via Vue CLI. Produção: Cloudflare Workers (st
 | Comando | O quê |
 |---|---|
 | `npm run serve` | dev server em http://localhost:8080 |
-| `npm run build` | build de produção em `dist/` |
+| `npm run build` | build de produção em `dist/` + pré-renderização (ADR-0009) |
 | `npm run deploy` | build + publica na Cloudflare (ou use o slash command `/deploy`) |
 
 ## Estrutura
@@ -18,7 +18,10 @@ Vue 3 + TypeScript (Options API) via Vue CLI. Produção: Cloudflare Workers (st
 - `src/uteis/contato.ts` — telefone/WhatsApp centralizados. NUNCA hardcodar o número em componente
 - `src/uteis/navegacao.ts` — rolagem para seções (sem #hash na URL) e limpeza de URL
 - `src/assets/servicos/*.svg` — ilustrações próprias dos cartões de serviço
-- `public/` — index.html (metas OG/JSON-LD), og.jpg, robots.txt, sitemap.xml, ícones
+- `public/` — index.html (metas OG/JSON-LD), og.jpg, robots.txt, ícones
+- `scripts/prerenderizar.js` — gera o HTML com os textos, sitemap.xml e llms.txt. Nada de
+  `window`/`document` em `data`/`computed`/`created`. Texto mudado no painel só chega aos
+  buscadores no próximo deploy (ADR-0009)
 - `docs/adr/` — decisões de arquitetura (LER antes de mudar padrão; registrar novas decisões lá)
 
 ## Design system (seguir sempre — ver ADR-0003)

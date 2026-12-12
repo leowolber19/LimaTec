@@ -9,6 +9,7 @@ export interface Servico { numero: string; titulo: string; texto: string; whatsa
 export interface Avaliacao { nome: string; texto: string; }
 export interface Cliente { imagem: string; nome: string; altura?: number; }
 export interface Numero { valor: string; legenda: string; }
+export interface Pergunta { pergunta: string; resposta: string; }
 
 export const conteudoSite = reactive({
     hero: {
@@ -61,6 +62,18 @@ export const conteudoSite = reactive({
         titulo: 'Procura alguma solução ou precisa de um orçamento?',
         subtitulo: 'Entre em contato conosco.'
     },
+    // Textos aprovados em 2026-12-12. Perguntas como as pessoas fazem no Google e nas IAs;
+    // as respostas só repetem informações que o site já afirma.
+    perguntas: [
+        { pergunta: 'A LimaTec atende 24 horas em Bonito/MS?', resposta: 'Sim. O atendimento de eletricista é 24 horas, de segunda a domingo, por telefone ou WhatsApp.' },
+        { pergunta: 'Onde fica a LimaTec e até onde ela atende?', resposta: 'A sede fica em Bonito, Mato Grosso do Sul. Além de Bonito, a LimaTec já executou mais de 500 obras por todo o Brasil desde 2010.' },
+        { pergunta: 'Quais serviços de energia solar a LimaTec faz em Bonito?', resposta: 'Projeto, instalação, homologação e start-up de sistemas de energia solar fotovoltaica, de telhados residenciais a usinas para propriedades rurais, comércios e indústrias.' },
+        { pergunta: 'Quanto dá para economizar com energia solar?', resposta: 'A economia pode chegar a até 90% da conta de luz. O valor real depende do consumo, do projeto e do local: o simulador desta página dá uma estimativa e a proposta sai depois da visita técnica.' },
+        { pergunta: 'A LimaTec faz automação industrial e residencial?', resposta: 'Sim. São sistemas de controle e automação personalizados para a indústria e o agronegócio, além de casa inteligente com iluminação, climatização e segurança.' },
+        { pergunta: 'Vocês fazem projetos, laudos e inspeções elétricas?', resposta: 'Sim. A LimaTec elabora projetos elétricos, fotovoltaicos e de prevenção contra incêndio e pânico conforme as normas, e faz inspeções, laudos e perícias.' },
+        { pergunta: 'Quais tipos de clientes e obras a LimaTec atende?', resposta: 'Obras dos setores industrial, rural, comercial e residencial, além de soluções para data centers e telecomunicações.' },
+        { pergunta: 'Como pedir um orçamento?', resposta: 'É só chamar no WhatsApp ou ligar. A equipe faz uma visita no local, levanta os pontos importantes e prepara a proposta.' }
+    ] as Pergunta[],
     contato: {
         telefone: '(67) 99987-1739',
         whatsapp: '5567999871739',
@@ -112,6 +125,11 @@ function mesclar(destino: Record<string, unknown>, origem: Record<string, unknow
     }
 }
 
+// Sobrepõe o fallback com o conteúdo do painel (só as chaves recebidas)
+export function aplicarConteudo(origem: Record<string, unknown>): void {
+    mesclar(conteudoSite as unknown as Record<string, unknown>, origem);
+}
+
 // Busca o conteúdo publicado pelo painel; em erro/timeout, o fallback acima permanece
 export async function carregarConteudo(): Promise<void> {
     try {
@@ -122,7 +140,7 @@ export async function carregarConteudo(): Promise<void> {
         if (!resposta.ok) return;
         const corpo = await resposta.json();
         if (corpo?.conteudo && typeof corpo.conteudo === 'object') {
-            mesclar(conteudoSite as unknown as Record<string, unknown>, corpo.conteudo);
+            aplicarConteudo(corpo.conteudo);
         }
     } catch {
         // painel indisponível: segue com o conteúdo embutido

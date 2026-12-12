@@ -36,6 +36,9 @@
 
     <title>LimaTec — Elétrica, Automação e Energia Solar em Bonito/MS</title>
 
+    <!-- O HTML chega pré-renderizado no tema escuro: aplica o claro salvo antes de pintar -->
+    <script>try{if(localStorage.getItem('limatec-tema')==='claro')document.documentElement.setAttribute('data-tema','claro')}catch(e){}</script>
+
     <!-- Dados estruturados para a busca local do Google -->
     <script type="application/ld+json">
     {
@@ -127,6 +130,14 @@
               "@type": "Service",
               "name": "Energia solar e usinas fotovoltaicas",
               "description": "Projeto, instalação e homologação de sistemas e usinas de energia solar fotovoltaica."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Inspeções, laudos e perícias",
+              "description": "Inspeções, laudos e perícias em instalações elétricas."
             }
           },
           {

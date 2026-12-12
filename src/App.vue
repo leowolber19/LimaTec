@@ -62,6 +62,8 @@ export default defineComponent({
     }
   },
   created() {
+    // na pré-renderização não há navegador: sai com o tema padrão (escuro)
+    if (typeof window === 'undefined') return;
     let salvo = null;
     try {
       salvo = localStorage.getItem(CHAVE_TEMA);
@@ -70,10 +72,10 @@ export default defineComponent({
     }
     this.temaEscuro = salvo ? salvo === 'escuro' : true;
     this.aplicarTema();
-    // busca o conteúdo publicado pelo painel (fallback: textos embutidos)
-    carregarConteudo();
   },
   mounted() {
+    // busca o conteúdo publicado pelo painel (depois de hidratar, para não divergir do HTML)
+    carregarConteudo();
     // tira o #hash e o ?i=1 (anexado pela hospedagem) da barra de endereço
     limparUrl();
     registrarVisita();

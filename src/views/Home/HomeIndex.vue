@@ -59,6 +59,9 @@
   <!-- SIMULADOR DE ECONOMIA SOLAR -->
   <SimuladorSolar />
 
+  <!-- PERGUNTAS FREQUENTES -->
+  <PerguntasFrequentes />
+
   <!-- CHAMADA PARA ORÇAMENTO (textos vêm do painel) -->
   <ChamadaOrcamento
     :Titulo="conteudo.chamada.titulo"
@@ -97,6 +100,7 @@ import SobreEmpresa from '@/components/SobreEmpresa.vue';
 import CaixaCliente from '@/components/CaixaCliente.vue';
 import AvaliacoesGoogle from '@/components/AvaliacoesGoogle.vue';
 import SimuladorSolar from '@/components/SimuladorSolar.vue';
+import PerguntasFrequentes from '@/components/PerguntasFrequentes.vue';
 import { conteudoSite, urlDaImagem } from '@/uteis/conteudo';
 
 export default defineComponent({
@@ -110,7 +114,8 @@ export default defineComponent({
     SobreEmpresa,
     CaixaCliente,
     AvaliacoesGoogle,
-    SimuladorSolar
+    SimuladorSolar,
+    PerguntasFrequentes
 },
   data() {
     return {
