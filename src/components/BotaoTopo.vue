@@ -51,17 +51,27 @@ export default defineComponent({
     justify-content: center;
     cursor: pointer;
     box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
-    transition: transform .2s ease, background-color .2s ease;
+    transition: transform 200ms var(--ease-out), background-color .2s ease;
 }
 
-.botao-topo:hover {
-    transform: translateY(-3px);
-    background: var(--cor-grade);
+@media (hover: hover) and (pointer: fine) {
+    .botao-topo:hover {
+        transform: translateY(-3px);
+        background: var(--cor-grade);
+    }
 }
 
-.topo-enter-active,
+.botao-topo:active {
+    transform: scale(0.95);
+    transition-duration: 100ms;
+}
+
+.topo-enter-active {
+    transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+}
+
 .topo-leave-active {
-    transition: opacity .25s ease, transform .25s ease;
+    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
 .topo-enter-from,

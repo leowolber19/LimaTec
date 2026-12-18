@@ -57,6 +57,8 @@ export default defineComponent({
     font-size: 44px;
     line-height: 1;
     color: var(--cor-destaque-texto);
+    /* algarismos de mesma largura: números não "dançam" */
+    font-variant-numeric: tabular-nums;
 }
 
 .legenda-numero {

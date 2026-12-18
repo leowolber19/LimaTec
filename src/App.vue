@@ -124,6 +124,10 @@ export default defineComponent({
   --cor-mapa-fundo: #201E1F;
   --cor-balao: #2B2829;
   --cor-menu-vidro: rgba(20, 18, 19, .72);
+
+  /* curvas de movimento (não são cores, valem para os dois temas) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 :root[data-tema='claro'] {
@@ -163,6 +167,8 @@ body {
   word-wrap: break-word;
   overflow-wrap: break-word;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   transition: background-color .3s ease, color .3s ease;
 }
 
@@ -172,15 +178,25 @@ h1, h2, h3, h4, h5, h6 {
   font-stretch: 110%;
   color: var(--cor-texto);
   letter-spacing: -0.02em;
+  /* equilibra as linhas do título (evita palavra órfã) */
+  text-wrap: balance;
+}
+
+p {
+  /* evita última linha com uma palavra só */
+  text-wrap: pretty;
 }
 
 a {
   text-decoration: none;
   color: inherit;
+  /* tirar o clarão cinza ao tocar no celular */
+  -webkit-tap-highlight-color: transparent;
 }
 
 button {
   font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
@@ -247,12 +263,21 @@ button {
   font-weight: 600;
   font-size: 16px;
   cursor: pointer;
-  transition: transform .2s ease, box-shadow .2s ease, background-color .3s ease, color .3s ease;
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), background-color .3s ease, color .3s ease;
 }
 
-.botao-pilula:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+/* hover só em mouse: no celular o toque "gruda" o hover */
+@media (hover: hover) and (pointer: fine) {
+  .botao-pilula:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+  }
+}
+
+/* resposta imediata ao toque/clique */
+.botao-pilula:active {
+  transform: scale(0.97);
+  transition-duration: 100ms;
 }
 
 .botao-contorno {
@@ -269,11 +294,18 @@ button {
   font-weight: 600;
   font-size: 16px;
   cursor: pointer;
-  transition: background-color .2s ease, border-color .3s ease, color .3s ease;
+  transition: transform 200ms var(--ease-out), background-color .2s ease, border-color .3s ease, color .3s ease;
 }
 
-.botao-contorno:hover {
-  background: var(--cor-grade);
+@media (hover: hover) and (pointer: fine) {
+  .botao-contorno:hover {
+    background: var(--cor-grade);
+  }
+}
+
+.botao-contorno:active {
+  transform: scale(0.97);
+  transition-duration: 100ms;
 }
 
 /* Mostra/esconde elementos conforme o tema (ex.: variações do logo) */
@@ -288,6 +320,23 @@ button {
 @media (max-width: 768px) {
   .container-site {
     padding: 0 20px;
+  }
+}
+
+/* quem pede menos movimento no sistema: sem rolagem animada nem deslocamentos */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
   }
 }
 

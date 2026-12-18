@@ -148,8 +148,10 @@ props: {
   color: #D6D3CE;
 }
 
-.links-footer a:hover {
-  opacity: .65;
+@media (hover: hover) and (pointer: fine) {
+  .links-footer a:hover {
+    opacity: .65;
+  }
 }
 
 .footer-midias {
@@ -166,12 +168,18 @@ props: {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color .25s ease, color .25s ease;
+  transition: transform 160ms var(--ease-out), background-color .25s ease, color .25s ease;
 }
 
-.footer-midias a:hover {
-  background: #FFF212;
-  color: #141213;
+@media (hover: hover) and (pointer: fine) {
+  .footer-midias a:hover {
+    background: #FFF212;
+    color: #141213;
+  }
+}
+
+.footer-midias a:active {
+  transform: scale(0.93);
 }
 
 .rodape-legal {

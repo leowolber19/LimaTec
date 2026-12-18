@@ -57,13 +57,20 @@
     border: 1px solid var(--cor-linha);
     border-radius: 20px;
     overflow: hidden;
-    transition: transform .25s ease, border-color .25s ease;
+    cursor: pointer;
+    transition: transform 240ms var(--ease-out), border-color 240ms var(--ease-out);
 }
 
-.container-servico:hover {
-    transform: translateY(-6px);
-    border-color: var(--cor-destaque-texto);
-    cursor: pointer;
+@media (hover: hover) and (pointer: fine) {
+    .container-servico:hover {
+        transform: translateY(-5px);
+        border-color: var(--cor-destaque-texto);
+    }
+}
+
+.container-servico:active {
+    transform: scale(0.985);
+    transition-duration: 120ms;
 }
 
 .moldura-imagem {
@@ -77,11 +84,13 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform .5s ease;
+    transition: transform 500ms var(--ease-out);
 }
 
-.container-servico:hover .imagem-servico {
-    transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+    .container-servico:hover .imagem-servico {
+        transform: scale(1.05);
+    }
 }
 
 .conteudo-servico {

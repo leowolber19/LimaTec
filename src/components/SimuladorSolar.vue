@@ -206,11 +206,17 @@ export default defineComponent({
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    transition: transform 160ms var(--ease-out), background-color .2s ease, border-color .2s ease, color .2s ease;
 }
 
-.chip-valor:hover {
-    border-color: var(--cor-destaque-texto);
+@media (hover: hover) and (pointer: fine) {
+    .chip-valor:hover {
+        border-color: var(--cor-destaque-texto);
+    }
+}
+
+.chip-valor:active {
+    transform: scale(0.96);
 }
 
 .chip-ativo {
@@ -244,6 +250,8 @@ export default defineComponent({
     line-height: 1.1;
     color: var(--cor-destaque-texto);
     white-space: nowrap;
+    /* valores recalculam ao digitar: algarismos de mesma largura não tremem */
+    font-variant-numeric: tabular-nums;
 }
 
 .legenda-resultado {

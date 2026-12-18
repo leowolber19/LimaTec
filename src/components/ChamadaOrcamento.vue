@@ -92,12 +92,19 @@ export default defineComponent({
     font-size: 17px;
     font-family: inherit;
     cursor: pointer;
-    transition: transform .2s ease, box-shadow .2s ease;
+    transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
 }
 
-.botao-chamada:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+@media (hover: hover) and (pointer: fine) {
+    .botao-chamada:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+    }
+}
+
+.botao-chamada:active {
+    transform: scale(0.97);
+    transition-duration: 100ms;
 }
 
 @media (max-width: 768px) {

@@ -138,11 +138,18 @@
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 10px 26px rgba(0, 0, 0, .3);
-  transition: transform .2s ease;
+  transition: transform 200ms var(--ease-out);
 }
 
-.button-whatsapp:hover {
-  transform: translateY(-3px) scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .button-whatsapp:hover {
+    transform: translateY(-3px) scale(1.05);
+  }
+}
+
+.button-whatsapp:active {
+  transform: scale(0.95);
+  transition-duration: 100ms;
 }
 
 .janela-chat {
@@ -158,6 +165,8 @@
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 12px 48px rgba(0, 0, 0, .35);
+  /* abre a partir do botão (canto inferior direito), não do centro */
+  transform-origin: bottom right;
 }
 
 .cabecalho-chat {
@@ -307,21 +316,27 @@
   font-weight: 500;
   cursor: pointer;
   box-shadow: 0 1px 1px rgba(0, 0, 0, .06);
-  transition: background-color .2s ease, color .2s ease;
+  transition: background-color .2s ease, color .2s ease, transform 160ms var(--ease-out);
 }
 
-.atalho:hover {
-  background: #008069;
-  color: #FFFFFF;
+@media (hover: hover) and (pointer: fine) {
+  .atalho:hover {
+    background: #008069;
+    color: #FFFFFF;
+  }
 }
 
-/* entrada escalonada */
+.atalho:active {
+  transform: scale(0.97);
+}
+
+/* entrada escalonada (intervalos curtos e desiguais) */
 .balao-0, .balao-1, .atalhos-chat {
-  animation: surgir .3s ease both;
+  animation: surgir 300ms var(--ease-out) both;
 }
 
-.balao-1 { animation-delay: .12s; }
-.atalhos-chat { animation-delay: .24s; }
+.balao-1 { animation-delay: .1s; }
+.atalhos-chat { animation-delay: .2s; }
 
 @keyframes surgir {
   from {
@@ -370,11 +385,17 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform .15s ease, opacity .2s ease;
+  transition: transform 150ms var(--ease-out), opacity .2s ease;
 }
 
-.botao-enviar:hover:not(:disabled) {
-  transform: scale(1.06);
+@media (hover: hover) and (pointer: fine) {
+  .botao-enviar:hover:not(:disabled) {
+    transform: scale(1.06);
+  }
+}
+
+.botao-enviar:active:not(:disabled) {
+  transform: scale(0.94);
 }
 
 .botao-enviar:disabled {
@@ -383,15 +404,19 @@
 }
 
 /* Animação de abertura */
-.chat-enter-active,
+.chat-enter-active {
+  transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+}
+
+/* fecha mais rápido do que abre */
 .chat-leave-active {
-  transition: opacity .22s ease, transform .22s ease;
+  transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
 .chat-enter-from,
 .chat-leave-to {
   opacity: 0;
-  transform: translateY(14px) scale(.98);
+  transform: translateY(10px) scale(.96);
 }
 
 @media (max-width: 768px) {

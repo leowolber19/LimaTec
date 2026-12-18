@@ -236,15 +236,17 @@ export default defineComponent({
   background: #FFF212;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform .25s ease;
+  transition: transform 240ms var(--ease-out);
 }
 
-.item-menu:hover {
-  color: var(--cor-texto);
-}
+@media (hover: hover) and (pointer: fine) {
+  .item-menu:hover {
+    color: var(--cor-texto);
+  }
 
-.item-menu:hover::after {
-  transform: scaleX(1);
+  .item-menu:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 /* seção ativa (scroll spy) */
@@ -287,11 +289,17 @@ export default defineComponent({
   justify-content: center;
   padding: 0;
   cursor: pointer;
-  transition: background-color .2s ease;
+  transition: background-color .2s ease, transform 160ms var(--ease-out);
 }
 
-.botao-tema:hover {
-  background: var(--cor-grade);
+@media (hover: hover) and (pointer: fine) {
+  .botao-tema:hover {
+    background: var(--cor-grade);
+  }
+}
+
+.botao-tema:active {
+  transform: scale(0.93);
 }
 
 .botao-contato {

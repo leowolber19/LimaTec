@@ -230,13 +230,20 @@ export default defineComponent({
     border-radius: 999px;
     background: var(--cor-superficie);
     color: var(--cor-texto);
-    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease, background-color .3s ease;
+    transition: border-color 200ms var(--ease-out), transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), background-color .3s ease;
 }
 
-.botao-area-cliente:hover {
-    border-color: var(--cor-destaque-texto);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, .18);
+@media (hover: hover) and (pointer: fine) {
+    .botao-area-cliente:hover {
+        border-color: var(--cor-destaque-texto);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, .18);
+    }
+}
+
+.botao-area-cliente:active {
+    transform: scale(0.97);
+    transition-duration: 100ms;
 }
 
 .icone-area-cliente {
@@ -273,11 +280,13 @@ export default defineComponent({
     flex-shrink: 0;
     margin-left: 4px;
     color: var(--cor-destaque-texto);
-    transition: transform .2s ease;
+    transition: transform 200ms var(--ease-out);
 }
 
-.botao-area-cliente:hover .seta-area-cliente {
-    transform: translate(2px, -2px);
+@media (hover: hover) and (pointer: fine) {
+    .botao-area-cliente:hover .seta-area-cliente {
+        transform: translate(2px, -2px);
+    }
 }
 
 .coluna-imagem {
@@ -372,9 +381,13 @@ export default defineComponent({
 }
 
 /* troca suave do cartão junto com o slide */
-.troca-enter-active,
+.troca-enter-active {
+    transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+
+/* saída mais rápida que a entrada: o sistema responde, o usuário decide */
 .troca-leave-active {
-    transition: opacity .3s ease, transform .3s ease;
+    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
 .troca-enter-from,

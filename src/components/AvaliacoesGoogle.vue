@@ -80,11 +80,17 @@ export default defineComponent({
     font-size: 15px;
     color: var(--cor-texto);
     background: var(--cor-superficie);
-    transition: background-color .2s ease;
+    transition: transform 160ms var(--ease-out), background-color .2s ease;
 }
 
-.link-google:hover {
-    background: var(--cor-grade);
+@media (hover: hover) and (pointer: fine) {
+    .link-google:hover {
+        background: var(--cor-grade);
+    }
+}
+
+.link-google:active {
+    transform: scale(0.97);
 }
 
 .grade-avaliacoes {
