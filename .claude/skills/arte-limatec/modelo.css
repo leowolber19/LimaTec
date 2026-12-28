@@ -1,0 +1,65 @@
+/* Modelo único das artes. As variáveis --cor-* vêm de src/App.vue. */
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: var(--altura); overflow: hidden; }
+body {
+  display: flex; flex-direction: column;
+  background-color: var(--cor-fundo); color: var(--cor-texto);
+  background-image:
+    linear-gradient(var(--cor-grade) 2px, transparent 2px),
+    linear-gradient(90deg, var(--cor-grade) 2px, transparent 2px);
+  background-size: 90px 90px;
+  font-family: 'Instrument Sans';
+  -webkit-font-smoothing: antialiased;
+}
+header, .conteudo, footer { padding-left: 72px; padding-right: 72px; }
+
+header { display: flex; align-items: center; justify-content: space-between; padding-top: var(--topo); }
+.marca { display: flex; align-items: center; gap: 20px; }
+.marca svg { height: 88px; width: auto; display: block; }
+.marca span { font: 800 46px 'Archivo'; font-stretch: 110%; letter-spacing: -.02em; }
+.rotulo {
+  display: flex; align-items: center; gap: 14px; height: 60px; padding: 0 28px;
+  border: 2px solid var(--cor-linha); border-radius: 999px; background: var(--cor-superficie);
+  font-size: 27px; font-weight: 600; white-space: nowrap;
+}
+.rotulo::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--cor-destaque); }
+
+.cena { flex: 1; min-height: 0; margin: 28px 0 44px; }
+.cena svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.cena.foto { margin: 44px 72px; border: 2px solid var(--cor-linha); border-radius: 28px; overflow: hidden; }
+.cena.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.traco, .fino, .corpo, .energia { stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.traco, .corpo { stroke: var(--cor-texto); stroke-width: 5; }
+.corpo { fill: var(--cor-superficie); }
+.fino { stroke: var(--cor-texto); stroke-width: 3; stroke-opacity: .5; }
+.energia { stroke: var(--cor-destaque); stroke-width: 6; }
+.luz { fill: var(--cor-destaque); }
+
+h1 {
+  font: 800 var(--titulo)/1.02 'Archivo'; font-stretch: 110%; letter-spacing: -.02em; text-wrap: balance;
+}
+h1 em { display: block; font-style: normal; color: var(--cor-destaque); }
+.conteudo p {
+  margin-top: 26px; max-width: 880px; font-size: var(--texto); line-height: 1.4;
+  color: var(--cor-texto-suave); text-wrap: pretty;
+}
+
+footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  margin-top: var(--respiro); padding-top: 36px; padding-bottom: var(--base);
+  background: var(--cor-destaque); color: var(--cor-fundo);
+}
+footer span { font-size: 28px; font-weight: 600; white-space: nowrap; }
+footer strong {
+  display: flex; align-items: center; gap: 14px; white-space: nowrap;
+  font: 800 40px 'Archivo'; font-stretch: 105%; letter-spacing: -.01em;
+}
+footer svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* status: topo e base livres para a interface do WhatsApp/Instagram */
+.status   { --altura: 1920px; --topo: 200px; --base: 160px; --titulo: 98px; --texto: 38px; --respiro: 72px; }
+.feed     { --altura: 1350px; --topo: 64px;  --base: 36px;  --titulo: 92px;  --texto: 34px; --respiro: 60px; }
+.quadrado { --altura: 1080px; --topo: 52px;  --base: 36px;  --titulo: 76px;  --texto: 31px; --respiro: 46px; }
+.quadrado .cena { margin: 16px 0 32px; }
+.quadrado .cena.foto { margin: 32px 72px; }

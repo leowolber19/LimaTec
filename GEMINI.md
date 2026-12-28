@@ -3,6 +3,19 @@
 Site one-page da LimaTec (Elétrica, Automação e Energia Solar — Bonito/MS).
 Vue 3 + TypeScript (Options API) via Vue CLI. Produção: Cloudflare Workers (static assets) em https://limatecms.com.
 
+## Posicionamento (definido pelo Vinicius em 2026-12-27)
+
+- **Ponto forte: o know-how em automação industrial e a precisão do diagnóstico.** Vêm primeiro em textos,
+  artes, perfis e sugestões.
+- Tom de especialista: técnico, curto e seguro. Em texto para o cliente, não escrever a palavra "know-how" nem
+  frase com cara de oficina ("achamos a causa antes de trocar a peça" foi recusada).
+- Não usar "+500 obras" (nem "mais de 500 obras") como argumento em material novo.
+- Atendimento só com hora marcada: não anunciar "24 horas" em material novo.
+- Para resumir a empresa, usar "elétrica e automação", e não "elétrica e energia solar". Energia solar
+  continua na lista de serviços, sem ser o destaque.
+- O slogan oficial (`Elétrica · Automação · Energia Solar`) e os textos já publicados não mudam por causa
+  desta regra: alterar só quando pedido.
+
 ## Comandos
 
 | Comando | O quê |

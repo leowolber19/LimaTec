@@ -16,3 +16,4 @@ Formato: Contexto → Decisão → Consequências. Status: Aceita | Substituída
 | [0007](0007-hospedagem-cloudflare-workers.md) | Hospedagem na Cloudflare (Workers static assets) |
 | [0008](0008-futuro-app-admin-stack-cloudflare.md) | Futuro app admin: stack 100% Cloudflare em app.limatecms.com |
 | [0009](0009-pre-renderizacao-para-buscadores-e-ia.md) | Pré-renderização no build para buscadores e assistentes de IA |
+| [0010](0010-artes-de-divulgacao-por-skill.md) | Artes de divulgação geradas por skill, com modelo travado |

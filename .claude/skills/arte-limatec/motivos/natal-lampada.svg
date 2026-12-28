@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720">
+<path class="traco" d="M-600 680H1560"/>
+<path class="corpo" d="M84 588h128v92H84z"/><path class="corpo" d="M64 592L148 518L232 592Z"/>
+<path class="luz" d="M102 614h34v34h-34z"/><path class="corpo" d="M160 612h32v68h-32z"/>
+<path class="corpo" d="M744 592h138v88H744z"/><path class="corpo" d="M726 592L758 522H868L900 592Z"/>
+<path class="fino" d="M774 534H852L866 580H760ZM800 534L795 580M826 534L831 580M767 557H859"/>
+<path class="luz" d="M762 616h34v34h-34z"/><path class="luz" d="M830 616h34v34h-34z"/>
+<path class="energia" d="M398 622Q315 686 232 592"/>
+<circle class="luz" cx="364.8" cy="649.3" r="9"/>
+<circle class="luz" cx="331.6" cy="655.9" r="9"/>
+<circle class="luz" cx="298.4" cy="649.9" r="9"/>
+<circle class="luz" cx="265.2" cy="631.3" r="9"/>
+<path class="energia" d="M562 622Q644 686 726 592"/>
+<circle class="luz" cx="594.8" cy="649.3" r="9"/>
+<circle class="luz" cx="627.6" cy="655.9" r="9"/>
+<circle class="luz" cx="660.4" cy="649.9" r="9"/>
+<circle class="luz" cx="693.2" cy="631.3" r="9"/>
+<path class="corpo" d="M420 540V515C420 455 372 408 339 362A180 180 0 1 1 621 362C588 408 540 455 540 515V540Z"/>
+<path class="fino" d="M334 197A155 155 0 0 1 391 123"/>
+<path class="energia" d="M462 540V356H376L438 282H402L456 212H428L480 142L532 212H504L558 282H522L584 356H498V540"/>
+<circle class="luz" cx="480" cy="196" r="7"/>
+<circle class="luz" cx="466" cy="250" r="7"/>
+<circle class="luz" cx="500" cy="264" r="7"/>
+<circle class="luz" cx="434" cy="332" r="7"/>
+<circle class="luz" cx="480" cy="314" r="7"/>
+<circle class="luz" cx="526" cy="334" r="7"/>
+<path class="luz" d="M480 92L485.9 107.9L502.8 108.6L489.5 119.1L494.1 135.4L480 126L465.9 135.4L470.5 119.1L457.2 108.6L474.1 107.9Z"/>
+<rect class="corpo" x="414" y="540" width="132" height="20" rx="10"/>
+<rect class="corpo" x="414" y="560" width="132" height="20" rx="10"/>
+<rect class="corpo" x="414" y="580" width="132" height="20" rx="10"/>
+<rect class="corpo" x="398" y="600" width="164" height="80" rx="12"/>
+<path class="energia" d="M285.3 328.7L255.6 340.7M271.2 228L239.3 224.7M305.9 132.6L279.4 114.7M381.4 64.6L366.4 36.3M480 40L480 8M578.6 64.6L593.6 36.3M654.1 132.6L680.6 114.7M688.8 228L720.7 224.7M674.7 328.7L704.4 340.7"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720">
+<path class="traco" d="M-600 680H1560"/>
+<path class="corpo" d="M456 620h48v60h-48z"/>
+<path class="corpo" d="M428 120H532L610 270H350Z"/>
+<path class="fino" d="M445.3 120L393.3 270M462.7 120L436.7 270M480 120L480 270M497.3 120L523.3 270M514.7 120L566.7 270M402 170H558M376 220H584"/>
+<path class="corpo" d="M390 290H570L670 440H290Z"/>
+<path class="fino" d="M420 290L353.3 440M450 290L416.7 440M480 290L480 440M510 290L543.3 440M540 290L606.7 440M356.7 340H603.3M323.3 390H636.7"/>
+<path class="corpo" d="M350 460H610L735 620H225Z"/>
+<path class="fino" d="M393.3 460L310 620M436.7 460L395 620M480 460L480 620M523.3 460L565 620M566.7 460L650 620M308.3 513.3H651.7M266.7 566.7H693.3"/>
+<path class="energia" d="M350 270Q480 338 610 270"/>
+<circle class="luz" cx="393.3" cy="296.9" r="11"/>
+<circle class="luz" cx="480" cy="312" r="11"/>
+<circle class="luz" cx="566.7" cy="296.9" r="11"/>
+<path class="energia" d="M290 440Q480 508 670 440"/>
+<circle class="luz" cx="328" cy="460.2" r="11"/>
+<circle class="luz" cx="404" cy="476.6" r="11"/>
+<circle class="luz" cx="480" cy="482" r="11"/>
+<circle class="luz" cx="556" cy="476.6" r="11"/>
+<circle class="luz" cx="632" cy="460.2" r="11"/>
+<path class="energia" d="M225 620Q480 658 735 620"/>
+<circle class="luz" cx="261.4" cy="633" r="11"/>
+<circle class="luz" cx="334.3" cy="640.8" r="11"/>
+<circle class="luz" cx="407.1" cy="645.4" r="11"/>
+<circle class="luz" cx="480" cy="647" r="11"/>
+<circle class="luz" cx="552.9" cy="645.4" r="11"/>
+<circle class="luz" cx="625.7" cy="640.8" r="11"/>
+<circle class="luz" cx="698.6" cy="633" r="11"/>
+<path class="luz" d="M480 30L490 58.2L519.9 59L496.2 77.3L504.7 106L480 89L455.3 106L463.8 77.3L440.1 59L470 58.2Z"/>
+<path class="energia" d="M426.3 41L407.3 30M418 72L396 72M533.7 41L552.7 30M542 72L564 72M449 18.3L438 -0.7M511 18.3L522 -0.7"/>
+<path class="corpo" d="M80 580h120v100H80z"/><path class="corpo" d="M68 548h144v32H68z"/>
+<path class="energia" d="M140 548v132M140 548c-50 0-56-44-28-44 18 0 28 26 28 44zM140 548c50 0 56-44 28-44-18 0-28 26-28 44z"/>
+<path class="energia" d="M504 668h230c40 0 60-20 60-60v-52"/>
+<rect class="corpo" x="744" y="400" width="100" height="130" rx="14"/>
+<circle class="fino" cx="794" cy="440" r="7"/><circle class="fino" cx="780" cy="458" r="7"/><circle class="fino" cx="808" cy="458" r="7"/>
+<path class="corpo" d="M770 490h48v36c0 16-10 30-24 30s-24-14-24-30z"/>
+</svg>
