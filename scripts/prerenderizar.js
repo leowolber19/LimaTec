@@ -95,7 +95,7 @@ function gerarLlmsTxt(c) {
         '## Dados da empresa',
         '',
         `- Endereço: ${contato.logradouro}, ${contato.cidade}, ${contato.cep}, ${contato.pais}`,
-        `- Telefone e WhatsApp: ${contato.telefone}`,
+        `- WhatsApp e telefone: ${contato.telefone} (ligações só em emergência)`,
         `- Atendimento: ${contato.horas}, ${contato.dias}`,
         `- Site: ${SITE}/`,
         '- Mapa e avaliações: https://maps.google.com/maps?cid=12539138949566125408',

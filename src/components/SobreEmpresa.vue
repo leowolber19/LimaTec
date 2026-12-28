@@ -3,9 +3,9 @@
         <div class="container-sobre">
             <div class="coluna-imagem">
                 <img src="/conteudo/silos.jpg" alt="Instalação industrial em silos de armazenagem" class="imagem-sobre" loading="lazy">
-                <div class="cartao-obras">
-                    <span class="numero-obras"> +500 </span>
-                    <span class="legenda-obras"> obras entregues </span>
+                <div class="cartao-destaque">
+                    <span class="titulo-destaque"> Precisão </span>
+                    <span class="legenda-destaque"> para a sua operação não parar </span>
                 </div>
             </div>
             <div class="coluna-texto">
@@ -83,7 +83,7 @@ export default defineComponent({
     border-radius: 28px;
 }
 
-.cartao-obras {
+.cartao-destaque {
     position: absolute;
     right: -20px;
     bottom: -20px;
@@ -97,7 +97,7 @@ export default defineComponent({
     gap: 2px;
 }
 
-.numero-obras {
+.titulo-destaque {
     font-family: 'Archivo', sans-serif;
     font-weight: 800;
     font-stretch: 110%;
@@ -106,7 +106,7 @@ export default defineComponent({
     color: #FFF212;
 }
 
-.legenda-obras {
+.legenda-destaque {
     font-size: 14px;
     color: #D6D3CE;
 }
@@ -167,13 +167,13 @@ export default defineComponent({
         height: 240px;
     }
 
-    .cartao-obras {
+    .cartao-destaque {
         right: 12px;
         bottom: 12px;
         padding: 14px 18px;
     }
 
-    .numero-obras {
+    .titulo-destaque {
         font-size: 30px;
     }
 

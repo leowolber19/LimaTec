@@ -1,8 +1,8 @@
 <template>
     <div class="barra-acao">
-        <a :href="telefoneHref" class="botao-ligar">
+        <a :href="telefoneHref" class="botao-ligar" title="Ligar em caso de emergência">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FFF212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-            Ligar
+            Emergência
         </a>
         <button class="botao-whatsapp" @click="$emit('abrir-chat')" title="Conversar pelo WhatsApp">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>

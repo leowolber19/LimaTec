@@ -13,7 +13,7 @@ export interface Pergunta { pergunta: string; resposta: string; }
 
 export const conteudoSite = reactive({
     hero: {
-        selo: 'Bonito · MS — atendimento 24 horas',
+        selo: 'Bonito · MS — com hora marcada',
         titulo: 'Elétrica, automação e',
         tituloDestaque: 'energia solar.',
         subtitulo: 'Do projeto ao start-up, para os setores industrial, rural, comercial e residencial.',
@@ -21,18 +21,18 @@ export const conteudoSite = reactive({
             { imagem: 'usina', titulo: 'Usinas fotovoltaicas', subtitulo: 'Projeto, execução e start-up' },
             { imagem: 'silos', titulo: 'Instalações industriais', subtitulo: 'Elétrica e automação em plena carga' },
             { imagem: 'quadro', titulo: 'Quadros de distribuição', subtitulo: 'Montagem conforme as normas' },
-            { imagem: 'equipe', titulo: 'Equipe em campo', subtitulo: 'Atendimento 24 horas' }
+            { imagem: 'equipe', titulo: 'Equipe em campo', subtitulo: 'Diagnóstico e execução no local' }
         ] as Slide[]
     },
     numeros: [
         { valor: '2010', legenda: 'Atuando desde' },
-        { valor: '+500', legenda: 'Obras por todo o Brasil' },
-        { valor: '24h', legenda: 'Atendimento, de segunda a domingo' },
+        { valor: '5,0', legenda: 'Nota dos clientes no Google' },
+        { valor: 'NR-10', legenda: 'Inspeções, laudos e adequação' },
         { valor: '4 setores', legenda: 'Industrial, rural, comercial e residencial' }
     ] as Numero[],
     sobre: {
         titulo: 'Solidez e confiança desde 2010.',
-        paragrafo1: 'Desde 2010 na execução de instalações elétricas e automações industriais, a LimaTec firmou sua marca com mais de 500 obras por todo o Brasil, atuando nos setores industrial, rural, comercial e fotovoltaico.',
+        paragrafo1: 'Desde 2010, a LimaTec executa automação industrial e instalações elétricas com diagnóstico preciso, nos setores industrial, rural, comercial, residencial e fotovoltaico.',
         paragrafo2: 'Construímos usinas fotovoltaicas, sistemas de controle e automação industrial e soluções para data centers e telecomunicações — instalações bem executadas, com segurança e sem comprometer o andamento da obra.'
     },
     servicos: [
@@ -63,16 +63,16 @@ export const conteudoSite = reactive({
         subtitulo: 'Entre em contato conosco.'
     },
     // Textos aprovados em 2026-12-12. Perguntas como as pessoas fazem no Google e nas IAs;
-    // as respostas só repetem informações que o site já afirma.
+    // as respostas só repetem informações que o site já afirma. Atendimento revisto em 2026-12-27.
     perguntas: [
-        { pergunta: 'A LimaTec atende 24 horas em Bonito/MS?', resposta: 'Sim. O atendimento de eletricista é 24 horas, de segunda a domingo, por telefone ou WhatsApp.' },
-        { pergunta: 'Onde fica a LimaTec e até onde ela atende?', resposta: 'A sede fica em Bonito, Mato Grosso do Sul. Além de Bonito, a LimaTec já executou mais de 500 obras por todo o Brasil desde 2010.' },
+        { pergunta: 'Como funciona o atendimento da LimaTec em Bonito/MS?', resposta: 'O atendimento é com hora marcada, agendado pelo WhatsApp. Ligações são só para emergências.' },
+        { pergunta: 'Onde fica a LimaTec e até onde ela atende?', resposta: 'A sede fica em Bonito, Mato Grosso do Sul. Além de Bonito e região, a LimaTec executa obras por todo o Brasil desde 2010.' },
         { pergunta: 'Quais serviços de energia solar a LimaTec faz em Bonito?', resposta: 'Projeto, instalação, homologação e start-up de sistemas de energia solar fotovoltaica, de telhados residenciais a usinas para propriedades rurais, comércios e indústrias.' },
         { pergunta: 'Quanto dá para economizar com energia solar?', resposta: 'A economia pode chegar a até 90% da conta de luz. O valor real depende do consumo, do projeto e do local: o simulador desta página dá uma estimativa e a proposta sai depois da visita técnica.' },
         { pergunta: 'A LimaTec faz automação industrial e residencial?', resposta: 'Sim. São sistemas de controle e automação personalizados para a indústria e o agronegócio, além de casa inteligente com iluminação, climatização e segurança.' },
         { pergunta: 'Vocês fazem projetos, laudos e inspeções elétricas?', resposta: 'Sim. A LimaTec elabora projetos elétricos, fotovoltaicos e de prevenção contra incêndio e pânico conforme as normas, e faz inspeções, laudos e perícias.' },
         { pergunta: 'Quais tipos de clientes e obras a LimaTec atende?', resposta: 'Obras dos setores industrial, rural, comercial e residencial, além de soluções para data centers e telecomunicações.' },
-        { pergunta: 'Como pedir um orçamento?', resposta: 'É só chamar no WhatsApp ou ligar. A equipe faz uma visita no local, levanta os pontos importantes e prepara a proposta.' }
+        { pergunta: 'Como pedir um orçamento?', resposta: 'É só chamar no WhatsApp. A equipe agenda uma visita no local, levanta os pontos importantes e prepara a proposta.' }
     ] as Pergunta[],
     contato: {
         telefone: '(67) 99987-1739',
@@ -81,8 +81,8 @@ export const conteudoSite = reactive({
         cidade: 'Bonito - MS',
         cep: '79290-000',
         pais: 'Brasil',
-        dias: 'Segunda a Domingo',
-        horas: 'Atendimento 24 horas'
+        dias: 'Agendamento pelo WhatsApp',
+        horas: 'Com hora marcada'
     },
     rodape: {
         copyright: '©2026 LimaTec - Elétrica / Automação / Energia Solar'

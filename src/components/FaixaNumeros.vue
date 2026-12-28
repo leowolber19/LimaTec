@@ -80,12 +80,17 @@ export default defineComponent({
         padding-left: 0;
     }
 
+    .item-numero:nth-child(even) {
+        padding-right: 0;
+    }
+
     .item-numero:nth-child(-n+2) {
         border-bottom: 1px solid var(--cor-linha);
     }
 
     .valor-numero {
-        font-size: 32px;
+        /* encolhe em tela estreita para não partir a palavra ("4 setores") */
+        font-size: clamp(24px, 7.5vw, 32px);
     }
 
     .legenda-numero {

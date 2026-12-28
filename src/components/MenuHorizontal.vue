@@ -19,7 +19,7 @@
       </nav>
 
       <div class="acoes-menu">
-        <a class="telefone-menu" :href="telefoneHref">
+        <a class="telefone-menu" :href="telefoneHref" title="Ligações só em emergência">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
           {{ telefone }}
         </a>
@@ -60,7 +60,7 @@
         </svg>
         Área do cliente
       </a>
-      <a :href="telefoneHref" @click="menuAberto = false" class="telefone-celular"> Ligar: {{ telefone }} </a>
+      <a :href="telefoneHref" @click="menuAberto = false" class="telefone-celular"> Emergência: {{ telefone }} </a>
     </nav>
   </header>
 </template>

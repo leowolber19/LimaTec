@@ -11,7 +11,7 @@ export const rotas: RouteRecordRaw[] = [
         component: Home,
         meta: {
             titulo: 'LimaTec — Elétrica, Automação e Energia Solar em Bonito/MS',
-            descricao: 'Eletricista 24h, automação industrial e energia solar em Bonito/MS. +500 obras nos setores industrial, rural, comercial e residencial. Peça seu orçamento.'
+            descricao: 'Automação industrial e elétrica em Bonito/MS, com diagnóstico preciso e hora marcada. Projetos, instalações, laudos e energia solar. Peça seu orçamento.'
         }
     },
     {

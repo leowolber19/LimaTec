@@ -12,8 +12,9 @@
           <div class="texto-contato">
             <span class="legenda-contato"> Telefone e WhatsApp </span>
             <span class="valor-destaque"> {{ TelefoneSecundario }} </span>
+            <span class="detalhe-contato"> Ligações só em emergência </span>
           </div>
-          <a :href="telefoneHref" class="botao-pilula botao-ligar"> Ligar agora </a>
+          <a :href="telefoneHref" class="botao-pilula botao-ligar"> Ligar </a>
         </div>
 
         <div class="cartao-contato">
@@ -32,7 +33,7 @@
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           </div>
           <div class="texto-contato">
-            <span class="legenda-contato"> Horário de funcionamento </span>
+            <span class="legenda-contato"> Atendimento </span>
             <span class="valor-contato"> {{ HorasAtendimento }} </span>
             <span class="detalhe-contato"> {{ DiasAtendimento }} </span>
           </div>
